@@ -14,3 +14,20 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+First time setup
+
+npm create vite@latest invoiceai -- --template react
+cd invoiceai
+
+Local setup
+
+npm install
+npm run dev   # verify it works locally
+
+Deploy to vercel
+
+npm i -g vercel
+vercel
+# Follow the prompts — it auto-detects Vite
+# Your app will be live at invoiceai.vercel.app (or similar)
