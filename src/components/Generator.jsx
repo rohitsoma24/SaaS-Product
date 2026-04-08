@@ -32,13 +32,13 @@ export function Generator({ notify }) {
       ? `Write a professional, warm invoice payment request for: Client: ${form.clientName || "Client"}, Project: ${form.projectName || "Project"}, Subtotal: ${sym}${fmt(subtotal)}${gstEnabled ? `, GST ${gstRate}%: ${sym}${fmt(gstAmt)}` : ""}, Grand Total: ${sym}${fmt(grand)}, Due: ${form.dueDate || "15 days"}. Notes: ${form.notes || "none"}. Keep it concise and professional.`
       : `Write a compelling freelance project proposal for: Client: ${form.clientName || "Client"}, Project: ${form.projectName || "Project"}, Budget: ${sym}${fmt(grand)}${gstEnabled ? ` incl. ${gstRate}% GST` : ""}. Context: ${aiPrompt || "A freelance web/design project"}. Include: executive summary, scope of work, deliverables, timeline, pricing, and a clear call-to-action.`;
     try {
-      const res  = await fetch("https://api.anthropic.com/v1/messages", {
+      const res  = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 1000, messages: [{ role: "user", content: prompt }] })
+        body: JSON.stringify({ prompt, type: tab })
       });
       const data = await res.json();
-      const text = data.content?.find(b => b.type === "text")?.text || "Unable to generate. Please try again.";
+      const text = data.text || data.error || "Unable to generate. Please try again.";
       let i = 0;
       const iv = setInterval(() => {
         setAiOutput(text.slice(0, i)); i += 8;
